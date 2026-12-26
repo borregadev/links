@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Borrega — Links</title>
+
+    <!-- Google Fonts: DM Sans (Segoe UI fallback) & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Segoe UI"', '"DM Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        neu: {
+                            bg: '#e8ecf1',
+                            light: '#ffffff',
+                            dark: '#c5cdd8',
+                            text: '#1f2937',
+                            muted: '#64748b',
+                        }
+                    },
+                    boxShadow: {
+                        'neu-flat': '7px 7px 14px #c5cdd8, -7px -7px 14px #ffffff',
+                        'neu-sm': '4px 4px 8px #c5cdd8, -4px -4px 8px #ffffff',
+                        'neu-lg': '10px 10px 22px #c5cdd8, -10px -10px 22px #ffffff',
+                        'neu-inset': 'inset 5px 5px 10px #c5cdd8, inset -5px -5px 10px #ffffff',
+                        'neu-inset-sm': 'inset 3px 3px 6px #c5cdd8, inset -3px -3px 6px #ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#e8ecf1] text-[#1f2937] font-sans antialiased min-h-screen flex flex-col items-center justify-center p-5 sm:p-8 relative overflow-x-hidden selection:bg-blue-500/20 selection:text-blue-900">
+
+    <!-- Main Container (Mobile-First, Centered, Generous Breathing Room) -->
+    <main class="w-full max-w-[440px] mx-auto flex flex-col items-center z-10 py-6">
+
+        <!-- Top Action Bar -->
+        <div class="w-full flex items-center justify-between mb-6">
+            <button id="qr-btn" type="button" aria-label="Show QR code" title="Show QR Code" class="group flex items-center justify-center w-9 h-9 rounded-full bg-[#e8ecf1] shadow-neu-sm hover:shadow-neu-inset-sm active:shadow-neu-inset text-xs font-semibold text-slate-600 hover:text-blue-700 transition-all duration-200 cursor-pointer">
+                <i class="fa-solid fa-qrcode text-blue-600 group-hover:scale-110 transition-transform duration-200"></i>
+            </button>
+            <button id="share-btn" type="button" aria-label="Copy page link" class="group flex items-center gap-2 h-9 px-4 rounded-full bg-[#e8ecf1] shadow-neu-sm hover:shadow-neu-inset-sm active:shadow-neu-inset text-xs font-semibold text-slate-600 hover:text-blue-700 transition-all duration-200 cursor-pointer">
+                <i class="fa-solid fa-link text-blue-600 group-hover:rotate-12 transition-transform duration-300"></i>
+                <span>Share</span>
+            </button>
+        </div>
+
+        <!-- Profile Header -->
+        <header class="flex flex-col items-center text-center mb-10 w-full">
+            <!-- Extruded Neumorphic Avatar Container -->
+            <div class="relative mb-5">
+                <div class="w-28 h-28 rounded-full p-2.5 bg-[#e8ecf1] shadow-neu-lg flex items-center justify-center">
+                    <div id="profile-avatar" class="w-full h-full rounded-full bg-[#e8ecf1] shadow-neu-inset-sm flex items-center justify-center overflow-hidden">
+                        <!-- Populated via JS CONFIG -->
+                    </div>
+                </div>
+                <!-- Subtle blue active status indicator -->
+                <span class="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-blue-500 border-[3px] border-[#e8ecf1] shadow-sm" title="Active"></span>
+            </div>
+
+            <!-- Name -->
+            <h1 id="profile-name" class="text-2xl sm:text-[28px] font-bold tracking-tight text-slate-800 mb-2"></h1>
+
+            <!-- Minimal One-line Bio -->
+            <p id="profile-bio" class="text-xs sm:text-sm text-slate-500 font-medium tracking-wide max-w-[340px] leading-relaxed"></p>
+        </header>
+
+        <!-- Primary Links Stack -->
+        <section class="w-full flex flex-col gap-6 mb-10" aria-label="Primary links">
+            <!-- Neumorphic 3-Tab Switcher -->
+            <div id="tabs-container" role="tablist" aria-label="Link categories" class="w-full p-1.5 rounded-2xl bg-[#e8ecf1] shadow-neu-inset grid grid-cols-3 gap-1.5">
+                <!-- Dynamically rendered from CONFIG.tabs -->
+            </div>
+
+            <!-- Active Tab Links Panel -->
+            <div id="links-container" role="tabpanel" class="w-full flex flex-col gap-3.5 min-h-[180px]">
+                <!-- Dynamically rendered based on active tab -->
+            </div>
+        </section>
+
+        <!-- Compact Social Icon Row -->
+        <section id="socials-container" class="flex items-center justify-center gap-4 mb-10" aria-label="Social links">
+            <!-- Dynamically rendered from CONFIG.socials -->
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer class="text-center">
+            <p class="text-[11px] font-mono text-slate-500 tracking-wider">
+                <span class="text-blue-600 font-semibold">&gt;_</span> <span id="footer-text"></span>
+            </p>
+        </footer>
+    </main>
+
+    <!-- Soft Neumorphic Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#e8ecf1] shadow-neu-flat text-xs font-semibold text-slate-700 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-blue-600 text-sm"></i>
+        <span id="toast-message">Link copied to clipboard</span>
+    </div>
+
+    <!-- Soft Neumorphic QR Code Modal -->
+    <div id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-slate-900/20 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-200">
+        <div id="qr-modal-card" class="w-full max-w-[300px] rounded-3xl bg-[#e8ecf1] shadow-neu-lg p-6 flex flex-col items-center text-center transform scale-95 transition-transform duration-200">
+            <div class="w-full flex items-center justify-between mb-4">
+                <h2 id="qr-modal-title" class="text-sm font-bold text-slate-700 tracking-wide">Scan to connect</h2>
+                <button id="qr-close-btn" type="button" aria-label="Close QR modal" class="w-8 h-8 rounded-full bg-[#e8ecf1] shadow-neu-sm hover:shadow-neu-inset-sm active:shadow-neu-inset flex items-center justify-center text-slate-500 hover:text-blue-600 transition-all cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div class="p-3 rounded-2xl bg-[#e8ecf1] shadow-neu-inset mb-4">
+                <img id="qr-image" src="" alt="QR Code" class="w-44 h-44 rounded-xl bg-white p-2 object-contain" />
+            </div>
+            <p id="qr-url-label" class="text-[11px] font-mono text-slate-500 tracking-wider truncate w-full"></p>
+        </div>
+    </div>
+
+    <!-- Application Script & Easy Configuration -->
+    <script>
+        /**
+         * =====================================================================
+         * EASY CONFIGURATION OBJECT
+         * Update your personal details, avatar, links, and social icons here.
+         * =====================================================================
+         */
+        const CONFIG = {
+            profile: {
+                name: "Carlos Borrega",
+                initials: "CB",
+                // Set avatarUrl to an image URL if desired; leave empty ("") to show initials
+                avatarUrl: "https://placehold.co/200x200/2563eb/ffffff?text=CB",
+                bio: "Welcome to my page. Explore my work & connect below",
+                footerText: "carlosborrega.com",
+                shareUrl: window.location.href
+            },
+
+            // Primary links organized into 3 tabs
+            tabs: [
+                {
+                    id: "cs",
+                    label: "Computer Science",
+                    shortLabel: "CS",
+                    links: [
+                        {
+                            label: "Computer Science Portfolio",
+                            url: "https://example.com/cs-portfolio",
+                            icon: "fa-solid fa-terminal",
+                            external: true
+                        },
+                        {
+                            label: "LinkedIn",
+                            url: "https://linkedin.com",
+                            icon: "fa-brands fa-linkedin-in",
+                            external: true
+                        },
+                        {
+                            label: "GitHub",
+                            url: "https://github.com",
+                            icon: "fa-brands fa-github",
+                            external: true
+                        }
+                    ]
+                },
+                {
+                    id: "retail",
+                    label: "Retail",
+                    shortLabel: "Retail",
+                    links: [
+                        {
+                            label: "Visual Merchandiser Portfolio",
+                            url: "https://example.com/vm-portfolio",
+                            icon: "fa-solid fa-store",
+                            external: true
+                        }
+                    ]
+                },
+                {
+                    id: "projects",
+                    label: "Projects",
+                    shortLabel: "Projects",
+                    links: [
+                        {
+                            label: "Apollo in Bloom",
+                            url: "https://example.com/apollo-in-bloom",
+                            icon: "fa-solid fa-seedling",
+                            external: true
+                        }
+                    ]
+                }
+            ],
+
+            // Compact bottom row of social icon buttons
+            socials: [
+                { label: "Phone", url: "tel:+441234567890", icon: "fa-solid fa-phone" },
+                { label: "Email", url: "mailto:hello@carlosborrega.com", icon: "fa-solid fa-envelope" },
+                { label: "WhatsApp", url: "https://wa.me/441234567890", icon: "fa-brands fa-whatsapp" }
+            ]
+        };
+
+        /**
+         * Displays a brief toast notification at the bottom of the screen.
+         * @param {string} message - The message to display.
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toast-message");
+            if (!toast || !toastMessage) return;
+
+            toastMessage.textContent = message;
+            toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+            }, 2400);
+        }
+
+        /**
+         * Copies text to clipboard using a reliable fallback for iframe/browser compatibility.
+         * @param {string} text - Text or URL to copy.
+         */
+        function copyToClipboard(text) {
+            try {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.style.position = "fixed";
+                textarea.style.left = "-9999px";
+                textarea.setAttribute("readonly", "");
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textarea);
+                showToast("Link copied to clipboard");
+            } catch (err) {
+                console.error("Copy failed:", err);
+                showToast("Could not copy link");
+            }
+        }
+
+        /**
+         * Renders the profile header, primary link stack, and social icons from CONFIG.
+         */
+        function renderPage() {
+            const { profile, tabs, socials } = CONFIG;
+
+            // Update document title
+            document.title = `${profile.name} — Links`;
+
+            // Render Avatar or Initials
+            const avatarEl = document.getElementById("profile-avatar");
+            if (profile.avatarUrl) {
+                const img = document.createElement("img");
+                img.src = profile.avatarUrl;
+                img.alt = profile.name;
+                img.className = "w-full h-full object-cover";
+                img.onerror = () => {
+                    avatarEl.innerHTML = `<span class="text-2xl font-bold font-mono tracking-wider text-blue-700">${profile.initials}</span>`;
+                };
+                avatarEl.appendChild(img);
+            } else {
+                avatarEl.innerHTML = `<span class="text-2xl font-bold font-mono tracking-wider text-blue-700">${profile.initials}</span>`;
+            }
+
+            // Render Name, Bio & Footer
+            document.getElementById("profile-name").textContent = profile.name;
+            document.getElementById("profile-bio").textContent = profile.bio;
+            document.getElementById("footer-text").textContent = profile.footerText;
+
+            // Track and render 3-tab switcher
+            let activeTabId = tabs[0].id;
+            const tabsContainer = document.getElementById("tabs-container");
+            const linksContainer = document.getElementById("links-container");
+
+            function renderTabs() {
+                tabsContainer.innerHTML = tabs.map(tab => {
+                    const isActive = tab.id === activeTabId;
+                    return `
+                        <button type="button"
+                                role="tab"
+                                aria-selected="${isActive}"
+                                data-tab-id="${tab.id}"
+                                class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer truncate ${
+                                    isActive
+                                        ? "bg-[#e8ecf1] shadow-neu-sm text-blue-600"
+                                        : "text-slate-500 hover:text-slate-700"
+                                }">
+                            <span class="hidden sm:inline">${tab.label}</span>
+                            <span class="sm:hidden">${tab.shortLabel || tab.label}</span>
+                        </button>
+                    `;
+                }).join("");
+
+                tabsContainer.querySelectorAll("button[data-tab-id]").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        activeTabId = btn.dataset.tabId;
+                        renderTabs();
+                        renderActiveLinks();
+                    });
+                });
+            }
+
+            function renderActiveLinks() {
+                const currentTab = tabs.find(t => t.id === activeTabId) || tabs[0];
+                linksContainer.innerHTML = currentTab.links.map(link => `
+                    <a href="${link.url}"
+                       ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+                       class="group w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-[#e8ecf1] shadow-neu-flat hover:shadow-neu-inset active:shadow-neu-inset text-slate-700 transition-all duration-200">
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-[#e8ecf1] shadow-neu-inset-sm flex items-center justify-center text-blue-600 group-hover:text-sky-600 transition-colors duration-200">
+                                <i class="${link.icon} text-sm"></i>
+                            </span>
+                            <span class="text-sm sm:text-[15px] font-semibold tracking-wide text-slate-700 group-hover:text-slate-900 transition-colors">
+                                ${link.label}
+                            </span>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"></i>
+                    </a>
+                `).join("");
+            }
+
+            renderTabs();
+            renderActiveLinks();
+
+            // Render Compact Social Icon Row
+            const socialsContainer = document.getElementById("socials-container");
+            socialsContainer.innerHTML = socials.map(social => `
+                <a href="${social.url}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="${social.label}"
+                   title="${social.label}"
+                   class="w-12 h-12 rounded-full bg-[#e8ecf1] shadow-neu-sm hover:shadow-neu-inset-sm active:shadow-neu-inset flex items-center justify-center text-slate-600 hover:text-blue-600 transition-all duration-200">
+                    <i class="${social.icon} text-base"></i>
+                </a>
+            `).join("");
+
+            // Attach Share / Copy Link Button Listener
+            const shareBtn = document.getElementById("share-btn");
+            shareBtn.addEventListener("click", () => {
+                copyToClipboard(profile.shareUrl || window.location.href);
+            });
+
+            // Attach QR Code Modal Listeners
+            const qrBtn = document.getElementById("qr-btn");
+            const qrModal = document.getElementById("qr-modal");
+            const qrModalCard = document.getElementById("qr-modal-card");
+            const qrCloseBtn = document.getElementById("qr-close-btn");
+            const qrImage = document.getElementById("qr-image");
+            const qrUrlLabel = document.getElementById("qr-url-label");
+
+            const targetUrl = profile.shareUrl || window.location.href;
+            qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}&color=1e3a8a&bgcolor=ffffff`;
+            qrImage.onerror = () => {
+                qrImage.src = "https://placehold.co/200x200/ffffff/1e3a8a?text=QR+Code";
+            };
+            qrUrlLabel.textContent = profile.footerText || targetUrl;
+
+            function openQrModal() {
+                qrModal.classList.remove("opacity-0", "pointer-events-none");
+                qrModal.classList.add("opacity-100");
+                qrModalCard.classList.remove("scale-95");
+                qrModalCard.classList.add("scale-100");
+            }
+
+            function closeQrModal() {
+                qrModal.classList.remove("opacity-100");
+                qrModal.classList.add("opacity-0", "pointer-events-none");
+                qrModalCard.classList.remove("scale-100");
+                qrModalCard.classList.add("scale-95");
+            }
+
+            qrBtn.addEventListener("click", openQrModal);
+            qrCloseBtn.addEventListener("click", closeQrModal);
+            qrModal.addEventListener("click", (e) => {
+                if (e.target === qrModal) closeQrModal();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && !qrModal.classList.contains("pointer-events-none")) {
+                    closeQrModal();
+                }
+            });
+        }
+
+        // Initialize on DOM ready
+        document.addEventListener("DOMContentLoaded", renderPage);
+    </script>
+</body>
+</html>
