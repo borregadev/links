@@ -1,0 +1,40 @@
+:root {
+    --neu-bg: #e8ecf1;
+    --neu-light: #ffffff;
+    --neu-dark: #c5cdd8;
+    --neu-text: #1f2937;
+    --neu-muted: #64748b;
+}
+
+.shadow-neu-flat {
+    box-shadow: 7px 7px 14px var(--neu-dark), -7px -7px 14px var(--neu-light);
+}
+
+.shadow-neu-sm {
+    box-shadow: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
+}
+
+.shadow-neu-lg {
+    box-shadow: 10px 10px 22px var(--neu-dark), -10px -10px 22px var(--neu-light);
+}
+
+.shadow-neu-inset {
+    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+}
+
+.shadow-neu-inset-sm {
+    box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+}
+
+/* Hover / Active Neumorphic State Overrides (for Tailwind utility compatibility) */
+.hover\:shadow-neu-inset:hover {
+    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+}
+
+.hover\:shadow-neu-inset-sm:hover {
+    box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+}
+
+.active\:shadow-neu-inset:active {
+    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+}
