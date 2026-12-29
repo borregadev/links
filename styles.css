@@ -1,40 +1,137 @@
 :root {
-    --neu-bg: #e8ecf1;
-    --neu-light: #ffffff;
-    --neu-dark: #c5cdd8;
-    --neu-text: #1f2937;
-    --neu-muted: #64748b;
+  /* Light Theme: Crisp Icy Neumorphism */
+  --neu-bg: #eaf0f6;
+  --neu-bg-gradient: linear-gradient(165deg, #f3f7fb 0%, #e6edf5 50%, #e2eaf3 100%);
+  --neu-surface: #f7faff;
+  --neu-surface-raised: linear-gradient(155deg, #ffffff 0%, #f1f5fa 100%);
+  --neu-surface-sunk: #e8eef5;
+  --neu-light: rgba(255, 255, 255, 0.92);
+  --neu-dark: rgba(154, 174, 200, 0.32);
+  --neu-rim: rgba(255, 255, 255, 0.95);
+  --neu-text: #3b4b61;
+  --neu-muted: #6e7f96;
+
+  /* Solid Teal Accent (#0d9488) */
+  --neu-accent: #0d9488;
+  --neu-accent-hover: #0f766e;
+  --neu-accent-soft: rgba(13, 148, 136, 0.1);
+  --neu-iridescent: linear-gradient(135deg, rgba(13, 148, 136, 0.14) 0%, rgba(186, 230, 253, 0.35) 100%);
+
+  /* Layered Neumorphic Shadows */
+  --shadow-neu-flat:
+    0 10px 24px rgba(154, 174, 200, 0.32),
+    0 2px 6px rgba(154, 174, 200, 0.18),
+    -6px -6px 16px rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 var(--neu-rim);
+  --shadow-neu-sm:
+    0 5px 14px rgba(154, 174, 200, 0.28),
+    0 1px 3px rgba(154, 174, 200, 0.14),
+    -4px -4px 10px rgba(255, 255, 255, 0.92),
+    inset 0 1px 0 var(--neu-rim);
+  --shadow-neu-lg:
+    0 16px 34px rgba(154, 174, 200, 0.36),
+    0 4px 10px rgba(154, 174, 200, 0.2),
+    -8px -8px 20px rgba(255, 255, 255, 0.92),
+    inset 0 1px 0 var(--neu-rim);
+  --shadow-neu-inset:
+    inset 3px 3px 7px rgba(154, 174, 200, 0.36),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.92);
+  --shadow-neu-inset-sm:
+    inset 2px 2px 5px rgba(154, 174, 200, 0.35),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+}
+
+/* Dark Theme: Soft Dark Neumorphism */
+[data-theme="dark"] {
+  --neu-bg: #171a21;
+  --neu-bg-gradient: linear-gradient(160deg, #1b1f28 0%, #15181f 100%);
+  --neu-surface: #1e222b;
+  --neu-surface-raised: linear-gradient(145deg, #232833 0%, #1b1f27 100%);
+  --neu-surface-sunk: #15181f;
+  --neu-light: rgba(42, 48, 62, 0.35);
+  --neu-dark: rgba(8, 10, 14, 0.65);
+  --neu-rim: rgba(255, 255, 255, 0.06);
+  --neu-text: #e6ecf5;
+  --neu-muted: #8a98ad;
+
+  --neu-accent: #0d9488;
+  --neu-accent-hover: #14b8a6;
+  --neu-accent-soft: rgba(13, 148, 136, 0.16);
+  --neu-iridescent: linear-gradient(135deg, rgba(13, 148, 136, 0.16) 0%, rgba(56, 189, 248, 0.1) 100%);
+
+  --shadow-neu-flat:
+    10px 10px 24px rgba(8, 10, 14, 0.65),
+    -6px -6px 18px rgba(42, 48, 62, 0.35),
+    inset 0 1px 0 var(--neu-rim);
+  --shadow-neu-sm:
+    5px 5px 14px rgba(8, 10, 14, 0.55),
+    -4px -4px 12px rgba(42, 48, 62, 0.3),
+    inset 0 1px 0 var(--neu-rim);
+  --shadow-neu-lg:
+    14px 14px 32px rgba(8, 10, 14, 0.7),
+    -8px -8px 22px rgba(42, 48, 62, 0.38),
+    inset 0 1px 0 var(--neu-rim);
+  --shadow-neu-inset:
+    inset 4px 4px 10px rgba(8, 10, 14, 0.65),
+    inset -3px -3px 8px rgba(42, 48, 62, 0.25);
+  --shadow-neu-inset-sm:
+    inset 3px 3px 7px rgba(8, 10, 14, 0.6),
+    inset -2px -2px 6px rgba(42, 48, 62, 0.22);
+}
+
+body {
+  background-color: var(--neu-bg);
+  background-image: var(--neu-bg-gradient);
+  background-attachment: fixed;
+  color: var(--neu-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#links-container {
+  scrollbar-width: none;
+}
+
+#links-container::-webkit-scrollbar {
+  display: none;
 }
 
 .shadow-neu-flat {
-    box-shadow: 7px 7px 14px var(--neu-dark), -7px -7px 14px var(--neu-light);
+  background: var(--neu-surface-raised);
+  box-shadow: var(--shadow-neu-flat);
 }
 
 .shadow-neu-sm {
-    box-shadow: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
+  background: var(--neu-surface-raised);
+  box-shadow: var(--shadow-neu-sm);
 }
 
 .shadow-neu-lg {
-    box-shadow: 10px 10px 22px var(--neu-dark), -10px -10px 22px var(--neu-light);
+  background: var(--neu-surface-raised);
+  box-shadow: var(--shadow-neu-lg);
 }
 
 .shadow-neu-inset {
-    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+  background: var(--neu-surface-sunk);
+  box-shadow: var(--shadow-neu-inset);
 }
 
 .shadow-neu-inset-sm {
-    box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+  background: var(--neu-surface-sunk);
+  box-shadow: var(--shadow-neu-inset-sm);
 }
 
-/* Hover / Active Neumorphic State Overrides (for Tailwind utility compatibility) */
+/* Hover / Active Neumorphic State Overrides */
 .hover\:shadow-neu-inset:hover {
-    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+  background: var(--neu-surface-sunk);
+  box-shadow: var(--shadow-neu-inset);
 }
 
 .hover\:shadow-neu-inset-sm:hover {
-    box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+  background: var(--neu-surface-sunk);
+  box-shadow: var(--shadow-neu-inset-sm);
 }
 
 .active\:shadow-neu-inset:active {
-    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+  background: var(--neu-surface-sunk);
+  box-shadow: var(--shadow-neu-inset);
 }

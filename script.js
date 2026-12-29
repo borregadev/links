@@ -2,19 +2,18 @@ const CONFIG = {
     profile: {
         name: "Carlos Borrega",
         initials: "CB",
-        // Set avatarUrl to an image URL if desired; leave empty ("") to show initials
         avatarUrl: "profile.jpg",
         bio: "Welcome to my page. Explore my work & connect below",
         footerText: "carlosborrega.com",
         shareUrl: window.location.href
     },
 
-    // Primary links organized into 3 tabs
     tabs: [
         {
             id: "cs",
             label: "Computer Science",
             shortLabel: "CS",
+            icon: "fa-solid fa-code",
             links: [
                 {
                     label: "CS Portfolio",
@@ -40,6 +39,7 @@ const CONFIG = {
             id: "retail",
             label: "Retail",
             shortLabel: "Retail",
+            icon: "fa-solid fa-store",
             links: [
                 {
                     label: "Visual Merchandiser Portfolio",
@@ -53,6 +53,7 @@ const CONFIG = {
             id: "projects",
             label: "Projects",
             shortLabel: "Projects",
+            icon: "fa-solid fa-layer-group",
             links: [
                 {
                     label: "Apollo in Bloom",
@@ -64,18 +65,36 @@ const CONFIG = {
         }
     ],
 
-    // Compact bottom row of social icon buttons
     socials: [
-        { label: "Phone", url: "tel:+447599306711", icon: "fa-solid fa-phone" },
         { label: "Email", url: "mailto:crborrega@gmail.com", icon: "fa-solid fa-envelope" },
-        { label: "WhatsApp", url: "https://wa.me/447599306711", icon: "fa-brands fa-whatsapp" }
+        { label: "WhatsApp", url: "https://wa.me/447599306711", icon: "fa-brands fa-whatsapp" },
+        { label: "Phone", url: "tel:+447599306711", icon: "fa-solid fa-phone" }
     ]
 };
 
-/**
- * Displays a brief toast notification at the bottom of the screen.
- * @param {string} message - The message to display.
- */
+// ===== Theme Logic (Time-based + Manual Toggle) =====
+function getTimeBasedTheme() {
+    const hour = new Date().getHours();
+    return hour >= 7 && hour < 19 ? "light" : "dark";
+}
+
+function setTheme(theme, save = false) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (save) {
+        localStorage.setItem("bio-theme", theme);
+    }
+    const icon = document.getElementById("theme-icon");
+    const toggleBtn = document.getElementById("theme-toggle");
+    if (icon) {
+        icon.className = theme === "dark"
+            ? "fa-solid fa-sun text-[var(--neu-accent)]"
+            : "fa-solid fa-moon text-[var(--neu-accent)]";
+    }
+    if (toggleBtn) {
+        toggleBtn.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
+    }
+}
+
 let toastTimeout;
 function showToast(message) {
     const toast = document.getElementById("toast");
@@ -93,10 +112,6 @@ function showToast(message) {
     }, 2400);
 }
 
-/**
- * Copies text to clipboard using a reliable fallback for iframe/browser compatibility.
- * @param {string} text - Text or URL to copy.
- */
 function copyToClipboard(text) {
     try {
         const textarea = document.createElement("textarea");
@@ -115,16 +130,29 @@ function copyToClipboard(text) {
     }
 }
 
-/**
- * Renders the profile header, primary link stack, and social icons from CONFIG.
- */
 function renderPage() {
     const { profile, tabs, socials } = CONFIG;
 
-    // Update document title
+    // Initialize theme
+    const savedTheme = localStorage.getItem("bio-theme");
+    setTheme(savedTheme || getTimeBasedTheme());
+
+    setInterval(() => {
+        if (!localStorage.getItem("bio-theme")) {
+            setTheme(getTimeBasedTheme());
+        }
+    }, 60 * 1000);
+
+    const themeToggle = document.getElementById("theme-toggle");
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            const current = document.documentElement.getAttribute("data-theme");
+            setTheme(current === "dark" ? "light" : "dark", true);
+        });
+    }
+
     document.title = `${profile.name}`;
 
-    // Render Avatar or Initials
     const avatarEl = document.getElementById("profile-avatar");
     if (profile.avatarUrl) {
         const img = document.createElement("img");
@@ -132,46 +160,68 @@ function renderPage() {
         img.alt = profile.name;
         img.className = "w-full h-full object-cover";
         img.onerror = () => {
-            avatarEl.innerHTML = `<span class="text-2xl font-bold font-mono tracking-wider text-blue-700">${profile.initials}</span>`;
+            avatarEl.innerHTML = `<span class="text-2xl font-bold font-mono tracking-wider text-[var(--neu-accent)]">${profile.initials}</span>`;
         };
         avatarEl.appendChild(img);
     } else {
-        avatarEl.innerHTML = `<span class="text-2xl font-bold font-mono tracking-wider text-blue-700">${profile.initials}</span>`;
+        avatarEl.innerHTML = `<span class="text-2xl font-bold font-mono tracking-wider text-[var(--neu-accent)]">${profile.initials}</span>`;
     }
 
-    // Render Name, Bio & Footer
     document.getElementById("profile-name").textContent = profile.name;
     document.getElementById("profile-bio").textContent = profile.bio;
     document.getElementById("footer-text").textContent = profile.footerText;
 
-    // Track and render 3-tab switcher
     let activeTabId = tabs[0].id;
     const tabsContainer = document.getElementById("tabs-container");
     const linksContainer = document.getElementById("links-container");
 
+    function updateTabIndicator() {
+        const indicator = document.getElementById("tab-indicator");
+        const activeIndex = tabs.findIndex(t => t.id === activeTabId);
+        if (indicator && activeIndex >= 0) {
+            indicator.style.transform = `translateX(${activeIndex * 100}%)`;
+        }
+    }
+
     function renderTabs() {
-        tabsContainer.innerHTML = tabs.map(tab => {
+        const existingIndicator = document.getElementById("tab-indicator");
+        const indicatorHtml = existingIndicator
+            ? existingIndicator.outerHTML
+            : `<span id="tab-indicator" aria-hidden="true" class="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-0.75rem)/3)] rounded-full shadow-neu-sm transition-transform duration-300 ease-out"></span>`;
+
+        const buttonsHtml = tabs.map(tab => {
             const isActive = tab.id === activeTabId;
             return `
                 <button type="button"
                         role="tab"
                         aria-selected="${isActive}"
+                        aria-label="${tab.label}"
                         data-tab-id="${tab.id}"
-                        class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer truncate ${
+                        class="relative z-10 py-2.5 px-2 rounded-full flex items-center justify-center text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer select-none ${
                             isActive
-                                ? "bg-[#e8ecf1] shadow-neu-sm text-blue-600"
-                                : "text-slate-500 hover:text-slate-700"
+                                ? "text-[var(--neu-accent)]"
+                                : "text-[var(--neu-muted)] hover:text-[var(--neu-text)]"
                         }">
-                    <span class="hidden sm:inline">${tab.label}</span>
-                    <span class="sm:hidden">${tab.shortLabel || tab.label}</span>
+                    <span>${tab.shortLabel || tab.label}</span>
                 </button>
             `;
         }).join("");
 
+        tabsContainer.innerHTML = indicatorHtml + buttonsHtml;
+        updateTabIndicator();
+
         tabsContainer.querySelectorAll("button[data-tab-id]").forEach(btn => {
             btn.addEventListener("click", () => {
+                if (activeTabId === btn.dataset.tabId) return;
                 activeTabId = btn.dataset.tabId;
-                renderTabs();
+                updateTabIndicator();
+                tabsContainer.querySelectorAll("button[data-tab-id]").forEach(b => {
+                    const isSelected = b.dataset.tabId === activeTabId;
+                    b.setAttribute("aria-selected", isSelected);
+                    b.classList.toggle("text-[var(--neu-accent)]", isSelected);
+                    b.classList.toggle("text-[var(--neu-muted)]", !isSelected);
+                    b.classList.toggle("hover:text-[var(--neu-text)]", !isSelected);
+                });
                 renderActiveLinks();
             });
         });
@@ -182,16 +232,16 @@ function renderPage() {
         linksContainer.innerHTML = currentTab.links.map(link => `
             <a href="${link.url}"
                ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
-               class="group w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-[#e8ecf1] shadow-neu-flat hover:shadow-neu-inset active:shadow-neu-inset text-slate-700 transition-all duration-200">
-                <div class="flex items-center gap-4">
-                    <span class="w-10 h-10 rounded-xl bg-[#e8ecf1] shadow-neu-inset-sm flex items-center justify-center text-blue-600 group-hover:text-sky-600 transition-colors duration-200">
-                        <i class="${link.icon} text-sm"></i>
+               class="group w-full flex items-center justify-between px-5 py-3.5 rounded-full shadow-neu-flat !bg-transparent text-[var(--neu-text)] transition-all duration-200">
+                <div class="flex items-center gap-3.5">
+                    <span class="w-6 flex items-center justify-center text-[var(--neu-accent)] group-hover:text-[var(--neu-accent-hover)] transition-colors duration-200">
+                        <i class="${link.icon} text-base"></i>
                     </span>
-                    <span class="text-sm sm:text-[15px] font-semibold tracking-wide text-slate-700 group-hover:text-slate-900 transition-colors">
+                    <span class="text-sm sm:text-[15px] font-semibold tracking-wide text-[var(--neu-text)] group-hover:text-[var(--neu-accent-hover)] transition-colors">
                         ${link.label}
                     </span>
                 </div>
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"></i>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[var(--neu-muted)] group-hover:text-[var(--neu-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 mr-1"></i>
             </a>
         `).join("");
     }
@@ -199,7 +249,6 @@ function renderPage() {
     renderTabs();
     renderActiveLinks();
 
-    // Render Compact Social Icon Row
     const socialsContainer = document.getElementById("socials-container");
     socialsContainer.innerHTML = socials.map(social => `
         <a href="${social.url}"
@@ -207,18 +256,16 @@ function renderPage() {
            rel="noopener noreferrer"
            aria-label="${social.label}"
            title="${social.label}"
-           class="w-12 h-12 rounded-full bg-[#e8ecf1] shadow-neu-sm hover:shadow-neu-inset-sm active:shadow-neu-inset flex items-center justify-center text-slate-600 hover:text-blue-600 transition-all duration-200">
+           class="w-12 h-12 rounded-full shadow-neu-sm active:shadow-neu-inset flex items-center justify-center text-[var(--neu-muted)] hover:text-[var(--neu-accent)] transition-all duration-200">
             <i class="${social.icon} text-base"></i>
         </a>
     `).join("");
 
-    // Attach Share / Copy Link Button Listener
     const shareBtn = document.getElementById("share-btn");
     shareBtn.addEventListener("click", () => {
         copyToClipboard(profile.shareUrl || window.location.href);
     });
 
-    // Attach QR Code Modal Listeners
     const qrBtn = document.getElementById("qr-btn");
     const qrModal = document.getElementById("qr-modal");
     const qrModalCard = document.getElementById("qr-modal-card");
@@ -227,9 +274,9 @@ function renderPage() {
     const qrUrlLabel = document.getElementById("qr-url-label");
 
     const targetUrl = profile.shareUrl || window.location.href;
-    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}&color=1e3a8a&bgcolor=ffffff`;
+    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}&color=0d9488&bgcolor=ffffff`;
     qrImage.onerror = () => {
-        qrImage.src = "https://placehold.co/200x200/ffffff/1e3a8a?text=QR+Code";
+        qrImage.src = "https://placehold.co/200x200/ffffff/0d9488?text=QR+Code";
     };
     qrUrlLabel.textContent = profile.footerText || targetUrl;
 
@@ -259,5 +306,4 @@ function renderPage() {
     });
 }
 
-// Initialize on DOM ready
 document.addEventListener("DOMContentLoaded", renderPage);
