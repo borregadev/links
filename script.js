@@ -42,7 +42,7 @@ const CONFIG = {
             icon: "fa-solid fa-store",
             links: [
                 {
-                    label: "Visual Merchandiser Portfolio",
+                    label: "VM Portfolio",
                     url: "https://borrega.dev/retail",
                     icon: "fa-solid fa-store",
                     external: true
