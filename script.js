@@ -17,7 +17,7 @@ const CONFIG = {
             links: [
                 {
                     label: "CS Portfolio",
-                    url: "https://borregadev.github.io/cs-portfolio/",
+                    url: "https://borrega.dev",
                     icon: "fa-solid fa-terminal",
                     external: true
                 },
@@ -43,7 +43,7 @@ const CONFIG = {
             links: [
                 {
                     label: "VM Portfolio",
-                    url: "https://borrega.dev/retail",
+                    url: "https://carlosvm.vercel.app/",
                     icon: "fa-solid fa-store",
                     external: true
                 }
