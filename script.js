@@ -72,17 +72,16 @@ const CONFIG = {
     ]
 };
 
-// ===== Theme Logic (Time-based + Manual Toggle) =====
-function getTimeBasedTheme() {
-    const hour = new Date().getHours();
-    return hour >= 7 && hour < 19 ? "light" : "dark";
+// ===== Theme Logic (System Preference + Temporary Manual Toggle) =====
+const systemThemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+let manualOverride = false;
+
+function getSystemTheme() {
+    return systemThemeMedia.matches ? "dark" : "light";
 }
 
-function setTheme(theme, save = false) {
+function setTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    if (save) {
-        localStorage.setItem("bio-theme", theme);
-    }
     const icon = document.getElementById("theme-icon");
     const toggleBtn = document.getElementById("theme-toggle");
     if (icon) {
@@ -133,21 +132,22 @@ function copyToClipboard(text) {
 function renderPage() {
     const { profile, tabs, socials } = CONFIG;
 
-    // Initialize theme
-    const savedTheme = localStorage.getItem("bio-theme");
-    setTheme(savedTheme || getTimeBasedTheme());
+    // Initialize theme from system settings (resets on every refresh)
+    setTheme(getSystemTheme());
 
-    setInterval(() => {
-        if (!localStorage.getItem("bio-theme")) {
-            setTheme(getTimeBasedTheme());
+    // Follow live OS/browser theme changes unless toggled during this session
+    systemThemeMedia.addEventListener("change", (e) => {
+        if (!manualOverride) {
+            setTheme(e.matches ? "dark" : "light");
         }
-    }, 60 * 1000);
+    });
 
     const themeToggle = document.getElementById("theme-toggle");
     if (themeToggle) {
         themeToggle.addEventListener("click", () => {
+            manualOverride = true;
             const current = document.documentElement.getAttribute("data-theme");
-            setTheme(current === "dark" ? "light" : "dark", true);
+            setTheme(current === "dark" ? "light" : "dark");
         });
     }
 
